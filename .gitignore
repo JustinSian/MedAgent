@@ -1,0 +1,24 @@
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+runtime/
+*.pyc
+*.db-*
+*.log
+*.err
+*.sqlite*
+*.pem
+*.key
+*.bak
+*.zip
+# Personal config copies
+*.local
+data/*.db
+!data/med.db
+dist/
+node_modules/
+*.npy

@@ -1,0 +1,39 @@
+services:
+  desk:
+    build: .
+    ports:
+      - "127.0.0.1:8096:8096"
+    restart: unless-stopped
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      MED_MODE: ${MED_MODE:-demo}
+      MED_CLERK_PASSWORD: ${MED_CLERK_PASSWORD:-}
+      MED_PHARMACIST_PASSWORD: ${MED_PHARMACIST_PASSWORD:-}
+      MED_SECURE_COOKIE: ${MED_SECURE_COOKIE:-0}
+      MED_ENABLE_MODEL: ${MED_ENABLE_MODEL:-0}
+      MED_DEFAULT_MODEL: ${MED_DEFAULT_MODEL:-rules}
+      MED_OPENAI_MODEL: ${MED_OPENAI_MODEL:-}
+      MED_OPENAI_KEY: ${MED_OPENAI_KEY:-}
+      MED_DEEPSEEK_MODEL: ${MED_DEEPSEEK_MODEL:-}
+      MED_DEEPSEEK_KEY: ${MED_DEEPSEEK_KEY:-}
+      MED_COMPATIBLE_MODEL: ${MED_COMPATIBLE_MODEL:-}
+      MED_COMPATIBLE_BASE_URL: ${MED_COMPATIBLE_BASE_URL:-}
+      MED_COMPATIBLE_KEY: ${MED_COMPATIBLE_KEY:-}
+      MED_MODEL_PROFILES: ${MED_MODEL_PROFILES:-[]}
+      MED_DB: /srv/runtime/review.sqlite3
+      MED_MODEL_KEY: ${MED_MODEL_KEY:-}
+      MED_MODEL_NAME: ${MED_MODEL_NAME:-}
+      MED_INPUT_CNY_PER_M: ${MED_INPUT_CNY_PER_M:-}
+      MED_OUTPUT_CNY_PER_M: ${MED_OUTPUT_CNY_PER_M:-}
+      MED_MODEL_URL: ${MED_MODEL_URL:-https://api.deepseek.com}
+    volumes:
+      - review-data:/srv/runtime
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    read_only: true
+    tmpfs: ["/tmp"]
+volumes:
+  review-data: {}

@@ -1,0 +1,17 @@
+**
+!requirements-desk.txt
+!app/
+!app/**
+!data/
+!data/med.db
+**/__pycache__/**
+**/*.pyc
+**/.env*
+runtime/
+data/*.db-*
+data/events.db
+data/session.db
+data/erp.db
+data/customer.db
+data/order_ckpt.db
+data/gold/
